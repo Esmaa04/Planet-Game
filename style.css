@@ -1,0 +1,493 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Arial', sans-serif;
+    background: url('images/background.jpg') center/cover no-repeat fixed;
+    color: #fff;
+    height: 100vh;
+    overflow: hidden;
+}
+
+#menu {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+#menuLeft {
+    flex: 0 0 320px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px 20px;
+    background: linear-gradient(135deg, #111, #1a1a1a);
+    border-radius: 10px;
+    border: 2px solid #6373cb;
+}
+
+#menuRight {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    border-radius: 10px;
+}
+
+h2 {
+    margin: 0 0 20px 0;
+    font-size: 28px;
+    color: #6373cb;
+    text-shadow: 0 0 10px #6373cb;
+}
+
+h3 {
+    margin: 0 0 15px 0;
+    font-size: 20px;
+    color: #6373cb;
+}
+
+h4 {
+    margin: 15px 0 10px 0;
+    font-size: 16px;
+    color: #3d83ab;
+}
+
+label {
+    font-size: 14px;
+    display: block;
+    margin-bottom: 5px;
+}
+
+input {
+    padding: 10px;
+    font-size: 16px;
+    margin: 10px 0;
+    width: 80%;
+    border: 2px solid #6373cb;
+    background: #000;
+    color: #fff;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+input:focus {
+    outline: none;
+    box-shadow: 0 0 10px #6373cb;
+}
+
+ol {
+    list-style: none;
+    padding: 0;
+    margin: 10px 0;
+    text-align: left;
+}
+
+li {
+    margin: 5px 0;
+    font-size: 14px;
+    padding: 5px;
+}
+
+#orbitCanvas {
+    background: #000;
+    border: 3px solid #6373cb;
+    cursor: grab;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+}
+
+#gameCanvas {
+    display: none;
+    background: #050505;
+    position: fixed;
+    top: 0;
+    left: 0;
+    border: none;
+}
+
+#scoreBoard {
+    display: none;
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: rgba(0, 0, 0, 0.8);
+    padding: 15px;
+    border-radius: 8px;
+    border: 2px solid #6373cb;
+}
+
+#scoreBoard p:nth-of-type(2),
+#scoreBoard ol {
+    display: none;
+}
+
+#startBtn {
+    margin-top: 25px;
+    padding: 15px 40px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    background-color: #6373cb;
+    color: #000;
+    border: 2px solid #6373cb;
+    border-radius: 8px;
+    transition: 0.3s;
+    box-shadow: 0 0 15px rgba(99, 115, 203, 0.5);
+}
+
+#startBtn:hover {
+    background-color:#6373cb;
+    box-shadow: 0 0 25px rgba(99, 115, 203, 0.8);
+    transform: scale(1.08);
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+    background-color: rgba(0, 0, 0, 0.95);
+    padding: 40px;
+    border-radius: 15px;
+    border: 3px solid #6373cb;
+    text-align: center;
+    box-shadow: 0 0 30px rgba(99, 115, 203, 0.6);
+    cursor: pointer;
+    min-width: 300px;
+}
+
+.modal-content h2 {
+    margin: 0 0 20px 0;
+    font-size: 48px;
+    color: #6373cb;
+    text-shadow: 0 0 15px #6373cb;
+}
+
+.modal-content p {
+    font-size: 24px;
+    margin: 15px 0;
+    color: #fff;
+}
+
+#recordMessage {
+    color: #FFD700;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+#inputSection {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+#scoresSection {
+    width: 100%;
+    background: rgba(99, 115, 203, 0.3);
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #6373cb;
+    margin-bottom: 20px;
+}
+
+/* ==================== TABLET (768px - 1024px) ==================== */
+@media (max-width: 1024px) {
+    #menu {
+        flex-direction: column;
+        gap: 15px;
+        padding: 10px;
+    }
+
+    #menuLeft {
+        flex: 0 0 auto;
+        width: 100%;
+        padding: 20px 15px;
+    }
+
+    #menuRight {
+        flex: 0 0 auto;
+        width: 100%;
+        height: 300px;
+    }
+
+    #orbitCanvas {
+        width: 100%;
+        height: 100%;
+        max-width: 100%;
+        max-height: 300px;
+    }
+
+    h2 {
+        font-size: 24px;
+        margin: 0 0 15px 0;
+    }
+
+    h4 {
+        font-size: 14px;
+    }
+
+    li {
+        font-size: 12px;
+    }
+
+    input {
+        width: 90%;
+        font-size: 14px;
+        padding: 8px;
+    }
+
+    #startBtn {
+        padding: 12px 35px;
+        font-size: 16px;
+        margin-top: 15px;
+    }
+
+    #scoreBoard {
+        top: 10px;
+        right: 10px;
+        padding: 12px;
+        font-size: 12px;
+    }
+
+    #scoreBoard p {
+        margin: 5px 0;
+    }
+}
+
+/* ==================== MOBILE (320px - 767px) ==================== */
+@media (max-width: 767px) {
+    body {
+        height: auto;
+        min-height: 100vh;
+        overflow-y: auto;
+    }
+
+    #menu {
+        flex-direction: column;
+        gap: 10px;
+        padding: 8px;
+        height: auto;
+        min-height: 100vh;
+    }
+
+    #menuLeft {
+        flex: 0 0 auto;
+        width: 100%;
+        padding: 15px 10px;
+        justify-content: flex-start;
+        padding-top: 20px;
+    }
+
+    #menuRight {
+        flex: 0 0 auto;
+        width: 100%;
+        height: 250px;
+        padding: 10px 0;
+    }
+
+    #orbitCanvas {
+        width: 95vw;
+        height: 250px;
+        max-width: 95vw;
+        border: 2px solid #6373cb;
+    }
+
+    h2 {
+        font-size: 20px;
+        margin: 0 0 10px 0;
+    }
+
+    h4 {
+        font-size: 13px;
+        margin: 10px 0 8px 0;
+    }
+
+    li {
+        font-size: 11px;
+        margin: 3px 0;
+        padding: 3px;
+    }
+
+    label {
+        font-size: 12px;
+    }
+
+    input {
+        width: 95%;
+        font-size: 14px;
+        padding: 10px;
+        margin: 8px 0;
+    }
+
+    #inputSection {
+        margin-bottom: 15px;
+    }
+
+    #scoresSection {
+        padding: 12px;
+        margin-bottom: 15px;
+    }
+
+    #startBtn {
+        padding: 12px 30px;
+        font-size: 14px;
+        width: 90%;
+        margin-top: 15px;
+    }
+
+    #startBtn:hover {
+        transform: scale(1.05);
+    }
+
+    .modal-content {
+        padding: 30px 20px;
+        min-width: 280px;
+        border-radius: 10px;
+    }
+
+    .modal-content h2 {
+        font-size: 36px;
+        margin-bottom: 15px;
+    }
+
+    .modal-content p {
+        font-size: 18px;
+        margin: 10px 0;
+    }
+
+    #scoreBoard {
+        top: 8px;
+        right: 8px;
+        padding: 10px;
+        border-radius: 6px;
+        font-size: 11px;
+        border: 2px solid #6373cb;
+    }
+
+    #scoreBoard p {
+        margin: 4px 0;
+        font-size: 11px;
+    }
+
+    #scoreBoard p:first-child {
+        font-weight: bold;
+    }
+}
+
+/* ==================== MALI MOBILNI (320px - 480px) ==================== */
+@media (max-width: 480px) {
+    #menu {
+        padding: 5px;
+        gap: 8px;
+    }
+
+    #menuLeft {
+        padding: 12px 8px;
+        justify-content: flex-start;
+        padding-top: 15px;
+    }
+
+    #menuRight {
+        height: 200px;
+        padding: 5px 0;
+    }
+
+    #orbitCanvas {
+        width: 98vw;
+        height: 200px;
+        max-width: 98vw;
+        border: 2px solid #6373cb;
+    }
+
+    h2 {
+        font-size: 18px;
+        margin: 0 0 8px 0;
+    }
+
+    h4 {
+        font-size: 12px;
+        margin: 8px 0 5px 0;
+    }
+
+    li {
+        font-size: 10px;
+        margin: 2px 0;
+        padding: 2px;
+    }
+
+    input {
+        width: 95%;
+        font-size: 13px;
+        padding: 8px;
+        margin: 6px 0;
+    }
+
+    #inputSection {
+        margin-bottom: 12px;
+    }
+
+    #scoresSection {
+        padding: 10px;
+        margin-bottom: 12px;
+    }
+
+    #startBtn {
+        padding: 10px 25px;
+        font-size: 13px;
+        width: 95%;
+        margin-top: 12px;
+    }
+
+    .modal-content {
+        padding: 25px 15px;
+        min-width: 250px;
+        border-radius: 8px;
+    }
+
+    .modal-content h2 {
+        font-size: 28px;
+        margin-bottom: 12px;
+    }
+
+    .modal-content p {
+        font-size: 16px;
+        margin: 8px 0;
+    }
+
+    #recordMessage {
+        font-size: 16px;
+    }
+
+    #scoreBoard {
+        top: 5px;
+        right: 5px;
+        padding: 8px;
+        border-radius: 5px;
+        font-size: 10px;
+        border: 1px solid #6373cb;
+    }
+
+    #scoreBoard p {
+        margin: 3px 0;
+        font-size: 10px;
+    }
+}

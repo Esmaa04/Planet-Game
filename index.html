@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Planet Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="menu">
+    <div id="menuLeft">
+        <h2>PLANET GAME</h2>
+        
+        <div id="inputSection">
+            
+            <input type="text" id="playerName" placeholder="Enter your name">
+        </div>
+
+        <div id="scoresSection">
+            <h4>Top 3 Results:</h4>
+            <ol id="highScoresStart"></ol>
+        </div>
+
+        <button id="startBtn">PLAY</button>
+    </div>
+    
+    <div id="menuRight">
+        
+        <canvas id="orbitCanvas" width="600" height="500"></canvas>
+    </div>
+</div>
+
+<canvas id="gameCanvas"></canvas>
+
+<div id="scoreBoard">
+    <p>Score: <span id="score">0</span></p>
+    <p>Best 3 Scores:</p>
+    <ol id="highScores"></ol>
+</div>
+
+<div id="gameOverModal" class="modal">
+    <div class="modal-content">
+        <h2>GAME OVER</h2>
+        <p>Score: <span id="finalScore">0</span></p>
+        <p id="recordMessage"></p>
+    </div>
+</div>
+
+<audio id="collisionSound" preload="auto">
+    <source src="data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAAB9AAACABAAZGF0YQIAAAAAAA==" type="audio/wav">
+</audio>
+
+<script src="game.js"></script>
+</body>
+</html>
